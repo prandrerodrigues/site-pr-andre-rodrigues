@@ -189,7 +189,8 @@ h1,h2,h3,h4{font-family:Cinzel,Georgia,serif;font-weight:900;line-height:1.08;ma
 </style>
 <section class="page" data-route="inicio">
   <div class="heroA" aria-label="PR André Rodrigues">
-    <div class="heroBg" style="background-image:url(img/congresso-2.jpg)"></div>
+    <div class="heroSl" aria-hidden="true"><i style="background-image:url(img/pregando-15.jpg);animation-delay:0s"></i><i style="background-image:url(img/congresso-2.jpg);animation-delay:6s"></i><i style="background-image:url(img/congresso-7.jpg);animation-delay:12s"></i><i style="background-image:url(img/pregando-3.jpg);animation-delay:18s"></i><i style="background-image:url(img/palco.jpg);animation-delay:24s"></i></div>
+    <div class="heroFaixa" aria-hidden="true"><div><span>Congressos</span><span>Cruzadas</span><span>Conferências</span><span>Agenda 2027</span><span>De Manaus para as nações</span><span>Uma voz profética</span><span>Turnê pelo Brasil</span><span>Congressos</span><span>Cruzadas</span><span>Conferências</span><span>Agenda 2027</span><span>De Manaus para as nações</span><span>Uma voz profética</span><span>Turnê pelo Brasil</span></div></div>
     <div class="wrap heroIn">
       <div class="heroTx">
         <span class="kick2">Ministério</span>
@@ -838,6 +839,18 @@ h2 em,h3 em{font-style:italic;color:var(--g2)}
  .heroA::after{background:linear-gradient(180deg,rgba(6,18,46,.35),#06122e 55%)}
 }
 
+
+/* fotos e frases passando atrás do pastor */
+.heroSl{position:absolute;inset:0;z-index:0}
+.heroSl i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;animation:heroFade 30s linear infinite!important}
+@keyframes heroFade{0%{opacity:0}5%,28%{opacity:.26}36%,100%{opacity:0}}
+.heroA::after{z-index:1}
+.heroFaixa{position:absolute;left:0;right:0;top:56%;z-index:1;overflow:hidden;pointer-events:none}
+.heroFaixa div{display:flex;gap:56px;width:max-content;animation:corre 60s linear infinite!important}
+.heroFaixa span{font:800 clamp(56px,8vw,120px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;font-style:italic;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,198,26,.34)}
+.heroIn{z-index:2}
+@media(max-width:860px){.heroFaixa{top:14%}.heroFaixa span{font-size:64px}}
+@media (prefers-reduced-motion:reduce){.heroSl i,.heroFaixa div{animation:none!important}.heroSl i:first-child{opacity:.26}}
 /* --- ícones de acesso rápido --- */
 .atalhos{background:#fff;border-bottom:1px solid #e3e8f2}
 .atalhos .wrap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding-top:18px;padding-bottom:18px}
