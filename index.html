@@ -815,7 +815,7 @@ h2 em,h3 em{font-style:italic;color:var(--g2)}
 /* --- capa: nome de um lado, foto inteira do outro --- */
 .heroA{position:relative;overflow:hidden;background:linear-gradient(120deg,#06122e 0%,#0b2463 55%,#0a1f55 100%)}
 .heroBg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.16}
-.heroA::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#06122e 25%,rgba(6,18,46,.55) 65%,rgba(6,18,46,.25));pointer-events:none}
+.heroA::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,46,.94) 22%,rgba(8,30,80,.55) 55%,rgba(10,40,110,.15));pointer-events:none}
 .heroIn{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:end;gap:28px;min-height:min(calc(100svh - 116px),740px)}
 .heroTx{align-self:center;padding:56px 0}
 .kick2{display:inline-block;font:800 13px Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#ffc61a}
@@ -836,21 +836,21 @@ h2 em,h3 em{font-style:italic;color:var(--g2)}
  .heroTx{padding:18px 0 34px}
  .heroA h1{font-size:clamp(44px,13vw,64px)}
  .chips span:nth-child(3){display:none}
- .heroA::after{background:linear-gradient(180deg,rgba(6,18,46,.35),#06122e 55%)}
+ .heroA::after{background:linear-gradient(180deg,rgba(8,30,80,.15),rgba(6,18,46,.6) 45%,#06122e 62%)}
 }
 
 
 /* fotos e frases passando atrás do pastor */
 .heroSl{position:absolute;inset:0;z-index:0}
-.heroSl i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;animation:heroFade 30s linear infinite!important}
-@keyframes heroFade{0%{opacity:0}5%,28%{opacity:.26}36%,100%{opacity:0}}
+.heroSl i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;filter:saturate(1.25) brightness(1.05);animation:heroFade 30s linear infinite!important}
+@keyframes heroFade{0%{opacity:0}5%,28%{opacity:.62}36%,100%{opacity:0}}
 .heroA::after{z-index:1}
 .heroFaixa{position:absolute;left:0;right:0;top:56%;z-index:1;overflow:hidden;pointer-events:none}
 .heroFaixa div{display:flex;gap:56px;width:max-content;animation:corre 60s linear infinite!important}
-.heroFaixa span{font:800 clamp(56px,8vw,120px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;font-style:italic;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,198,26,.34)}
+.heroFaixa span{font:800 clamp(56px,8vw,120px)/1 'Barlow Condensed',sans-serif;text-transform:uppercase;font-style:italic;white-space:nowrap;color:transparent;-webkit-text-stroke:2px rgba(255,198,26,.6);color:rgba(255,198,26,.08)}
 .heroIn{z-index:2}
 @media(max-width:860px){.heroFaixa{top:14%}.heroFaixa span{font-size:64px}}
-@media (prefers-reduced-motion:reduce){.heroSl i,.heroFaixa div{animation:none!important}.heroSl i:first-child{opacity:.26}}
+@media (prefers-reduced-motion:reduce){.heroSl i,.heroFaixa div{animation:none!important}.heroSl i:first-child{opacity:.62}}
 /* --- ícones de acesso rápido --- */
 .atalhos{background:#fff;border-bottom:1px solid #e3e8f2}
 .atalhos .wrap{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding-top:18px;padding-bottom:18px}
