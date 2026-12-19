@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeria de vídeos — PR André Rodrigues</title>
+<meta name="claude:search" content="Galeria de vídeos do ministério de um pastor: grade de vídeos com capa e duração que tocam ao tocar. Fundo azul-escuro com detalhes dourados, no estilo de aplicativo de celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#0b1630);--ink:light-dark(#14203a,#f2ede2);--sub:light-dark(#5a6378,#b9c0d0);--ouro:#c9a24a;--azul:#0f2350}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--azul);color:#fff;padding:22px 16px 18px;border-bottom:3px solid var(--ouro)}
+header h1{font:700 26px/1.1 Cinzel,serif;margin:0}
+header p{margin:6px 0 0;color:#d9cfae;font-size:14px}
+main{max-width:900px;margin:0 auto;padding:14px 12px 40px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(min-width:700px){.grade{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.grade button{position:relative;border:0;padding:0;background:#0d1b38;border-radius:10px;overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.grade img{width:100%;height:100%;object-fit:cover;display:block}
+.grade span{position:absolute;right:5px;bottom:5px;background:#000a;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.grade i{position:absolute;left:5px;top:5px;background:#000a;color:#fff;font-size:11px;font-style:normal;padding:2px 6px;border-radius:6px}
+.grade b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#c9a24acc;color:#14203a;display:grid;place-items:center;font-size:13px}
+.mais{width:100%;margin-top:14px;min-height:48px;border:0;border-radius:12px;background:var(--ouro);color:#14203a;font:700 16px Montserrat,sans-serif;cursor:pointer}
+.caixa{position:fixed;inset:0;background:#000e;display:none;flex-direction:column;align-items:center;justify-content:center;z-index:9;padding:12px}
+.caixa.on{display:flex}
+.caixa video{max-width:100%;max-height:78vh;background:#000}
+.caixa nav{display:flex;gap:12px;margin-top:14px}
+.caixa nav button{background:#ffffff22;color:#fff;border:0;border-radius:12px;min-width:56px;height:46px;font-size:20px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+</style>
+<header><a href="../../" style="color:#e9cf8a;text-decoration:none;font-weight:700;display:inline-block;margin-bottom:10px">‹ Voltar ao aplicativo</a>
+ <h1 id="tit">Galeria de vídeos</h1>
+ <p id="sub">PR André Rodrigues</p>
+</header>
+<main>
+ <div class="grade" id="grade"></div>
+ <button class="mais" id="mais" style="display:none"></button>
+</main>
+<div class="caixa" id="cx" role="dialog" aria-label="Vídeo">
+ <video id="vv" controls playsinline></video>
+ <nav><button id="ant" aria-label="Vídeo anterior">‹</button><button id="fec" aria-label="Fechar">✕</button><button id="prox" aria-label="Próximo vídeo">›</button></nav>
+</div>
+<script src="lista.js"></script>
+<script>
+{
+ const $=i=>document.getElementById(i),N=60,cap={};let most=0,atual=0;
+ const fmt=s=>{s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ $('tit').textContent=TITULO;document.title=TITULO+' — PR André Rodrigues';$('sub').textContent=`PR André Rodrigues · ${VG.length} vídeos`;
+ async function capas(k){if(!cap[k]){try{cap[k]=await (await fetch(`c/c${String(k).padStart(2,'0')}.json`)).json()}catch(e){cap[k]=[]}}return cap[k]}
+ async function mais(){
+  const k=Math.floor(most/N),c=await capas(k),fim=Math.min(most+N,VG.length);
+  $('grade').insertAdjacentHTML('beforeend',VG.slice(most,fim).map((v,j)=>`<button data-v="${most+j}" aria-label="Assistir vídeo ${most+j+1}"><img src="${c[j]?'data:image/jpeg;base64,'+c[j]:''}" alt="" loading="lazy"><i>${most+j+1}</i><b>▶</b><span>${fmt(v[1])}</span></button>`).join(''));
+  most=fim;$('mais').style.display=most<VG.length?'block':'none';$('mais').textContent=`Ver mais vídeos (${VG.length-most})`;
+ }
+ $('mais').onclick=mais;mais();
+ const cx=$('cx'),vv=$('vv');
+ function abre(i){atual=(i+VG.length)%VG.length;vv.src='v/'+VG[atual][0];cx.classList.add('on');vv.play().catch(()=>{})}
+ function fecha(){vv.pause();vv.removeAttribute('src');vv.load();cx.classList.remove('on')}
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)abre(+b.dataset.v)});
+ $('fec').onclick=fecha;$('prox').onclick=()=>abre(atual+1);$('ant').onclick=()=>abre(atual-1);
+ vv.addEventListener('ended',()=>abre(atual+1));
+ addEventListener('keydown',e=>{if(!cx.classList.contains('on'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowRight')abre(atual+1);if(e.key==='ArrowLeft')abre(atual-1)});
+}
+</script>
+</body>
+</html>
