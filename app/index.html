@@ -359,6 +359,37 @@ form textarea{min-height:120px;resize:vertical}
 .menu svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 .menu button.on{color:var(--ouro2)}
 </style>
+<style>
+.radio{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom));width:calc(100% - 20px);max-width:420px;z-index:19;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:linear-gradient(120deg,#0d2350,#1b3f86);color:#fff;border:1px solid #c9a24a77;box-shadow:0 10px 26px #0007}
+@media(min-width:600px){.radio{position:absolute;bottom:72px}}
+.radio #r-play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--ouro);color:#14203a;font-size:17px;display:grid;place-items:center}
+.radio .r-info{flex:1;display:flex;flex-direction:column;line-height:1.2}
+.radio .r-info b{font-size:14px}
+.radio .r-info small{font-size:12px;color:#d9cfae}
+.radio select{max-width:120px;background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:10px;font:600 13px Montserrat,sans-serif;padding:8px 6px}
+.radio select option{color:#14203a}
+.ondas{display:none;gap:2px;align-items:flex-end;height:16px;margin-left:4px}
+.radio.tocando .ondas{display:inline-flex}
+.ondas i{width:3px;background:var(--ouro2);border-radius:2px;animation:onda 1s ease-in-out infinite}
+.ondas i:nth-child(2){animation-delay:.2s}.ondas i:nth-child(3){animation-delay:.4s}.ondas i:nth-child(4){animation-delay:.6s}
+@keyframes onda{0%,100%{height:4px}50%{height:16px}}
+.cel{padding-bottom:calc(140px + env(safe-area-inset-bottom))!important}
+/* efeitos */
+.heroi img{animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.08)}}
+.pd{background-size:200% 200%!important;animation:brilho 8s ease infinite}
+@keyframes brilho{0%,100%{box-shadow:0 0 0 1px #c9a24a33,0 10px 30px #0004}50%{box-shadow:0 0 0 1px #c9a24aaa,0 10px 34px #c9a24a33}}
+.tela.on .card,.tela.on .atal,.tela.on .esb,.tela.on .vparte,.tela.on #fotos button,.tela.on .ytv,.tela.on .livb button{animation:sobe .45s ease both}
+.tela.on .atal:nth-child(2),.tela.on .vparte:nth-child(2){animation-delay:.06s}.tela.on .atal:nth-child(3),.tela.on .vparte:nth-child(3){animation-delay:.12s}.tela.on .atal:nth-child(4){animation-delay:.18s}.tela.on .atal:nth-child(5){animation-delay:.24s}.tela.on .atal:nth-child(6){animation-delay:.3s}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+button:active,.vparte:active{transform:scale(.97);transition:transform .08s}
+.atal,.vparte,.esb,#estante img{transition:transform .2s,box-shadow .2s}
+</style>
+<div class="radio" id="radio">
+ <button id="r-play" aria-label="Tocar a rádio">▶</button>
+ <div class="r-info"><b>Louvor 24 horas <span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span></b><small id="r-st">Toque para ouvir</small></div>
+ <select id="r-est" aria-label="Escolher a rádio"></select>
+</div>
 <nav class="menu" id="menu"></nav>
 </div>
 
@@ -494,7 +525,6 @@ $('vids').innerHTML=VIDS.map(([v,p,t,s])=>`<div class="vid">${v.startsWith('http
 
 /* Bíblia */
 const BIB=[['Gênesis',50],['Êxodo',40],['Levítico',27],['Números',36],['Deuteronômio',34],['Josué',24],['Juízes',21],['Rute',4],['1 Samuel',31],['2 Samuel',24],['1 Reis',22],['2 Reis',25],['1 Crônicas',29],['2 Crônicas',36],['Esdras',10],['Neemias',13],['Ester',10],['Jó',42],['Salmos',150],['Provérbios',31],['Eclesiastes',12],['Cânticos',8],['Isaías',66],['Jeremias',52],['Lamentações',5],['Ezequiel',48],['Daniel',12],['Oseias',14],['Joel',3],['Amós',9],['Obadias',1],['Jonas',4],['Miqueias',7],['Naum',3],['Habacuque',3],['Sofonias',3],['Ageu',2],['Zacarias',14],['Malaquias',4],['Mateus',28],['Marcos',16],['Lucas',24],['João',21],['Atos',28],['Romanos',16],['1 Coríntios',16],['2 Coríntios',13],['Gálatas',6],['Efésios',6],['Filipenses',4],['Colossenses',4],['1 Tessalonicenses',5],['2 Tessalonicenses',3],['1 Timóteo',6],['2 Timóteo',4],['Tito',3],['Filemom',1],['Hebreus',13],['Tiago',5],['1 Pedro',5],['2 Pedro',3],['1 João',5],['2 João',1],['3 João',1],['Judas',1],['Apocalipse',22]];
-const AMOSTRA={'Salmos 23':['O Senhor é o meu pastor; nada me faltará.','Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas.','Refrigera a minha alma; guia-me pelas veredas da justiça, por amor do seu nome.','Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.','Preparas uma mesa perante mim na presença dos meus inimigos, unges a minha cabeça com óleo, o meu cálice transborda.','Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e habitarei na casa do Senhor por longos dias.']};
 function listaBib(q=''){
  const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
  const f=BIB.map((b,i)=>[b,i]).filter(([b])=>n(b[0]).includes(n(q)));
@@ -505,12 +535,48 @@ listaBib();$('b-busca').addEventListener('input',e=>listaBib(e.target.value));
 let bAtual=null;
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-bib]');if(b){bAtual=BIB[+b.dataset.bib];$('c-tit').textContent=bAtual[0];$('c-lista').innerHTML=Array.from({length:bAtual[1]},(_,i)=>`<button data-cap="${i+1}">${i+1}</button>`).join('');ir('caps');return}
- const c=e.target.closest('[data-cap]');if(c){const k=bAtual[0]+' '+c.dataset.cap;$('cap-tit').textContent=k;const v=AMOSTRA[k];
-  $('cap-box').innerHTML=v?v.map((t,i)=>`<p><sup>${i+1}</sup>${t}</p>`).join('')+'<p class="amostra">Almeida Revista e Corrigida.</p>':'<p style="color:var(--sub)">Nesta prévia, abra <b>Salmos 23</b> para ver como fica a leitura. Na versão final, a Bíblia inteira estará aqui, gratuita, para todos lerem.</p>';ir('cap');return}
+ const c=e.target.closest('[data-cap]');if(c){abrirCap(BIB.indexOf(bAtual),+c.dataset.cap);return}
  const s=e.target.closest('[data-esb]');if(s){abrirEsb(+s.dataset.esb);return}
  const k=e.target.closest('[data-cat]');if(k){mostraCat(k.dataset.cat)}
 });
 $('cap-voltar').onclick=()=>ir('caps');
+const bibCache={};let capAtual=[0,1];
+async function abrirCap(bi,cn){
+ capAtual=[bi,cn];bAtual=BIB[bi];
+ $('cap-tit').textContent=BIB[bi][0]+' '+cn;
+ $('cap-box').innerHTML='<p style="color:var(--sub)">Carregando…</p>';ir('cap');
+ try{
+  if(!bibCache[bi])bibCache[bi]=await (await fetch('biblia/'+String(bi+1).padStart(2,'0')+'.json')).json();
+  const vs=bibCache[bi][cn-1]||[];
+  const ant=cn>1||bi>0, prox=cn<BIB[bi][1]||bi<BIB.length-1;
+  $('cap-box').innerHTML=vs.map((t,i)=>`<p><sup>${i+1}</sup>${esc(t)}</p>`).join('')+
+   `<div style="display:flex;gap:10px;margin:22px 0 8px"><button class="bt cl" style="flex:1" id="cap-ant" ${ant?'':'disabled'}>‹ Anterior</button><button class="bt" style="flex:1" id="cap-prox" ${prox?'':'disabled'}>Próximo ›</button></div>`+
+   '<p class="amostra">Tradução: Bíblia Livre — licença Creative Commons Atribuição 3.0 Brasil.</p>';
+  $('cap-ant').onclick=()=>{if(cn>1)abrirCap(bi,cn-1);else if(bi>0)abrirCap(bi-1,BIB[bi-1][1])};
+  $('cap-prox').onclick=()=>{if(cn<BIB[bi][1])abrirCap(bi,cn+1);else if(bi<BIB.length-1)abrirCap(bi+1,1)};
+  window.scrollTo({top:0});
+ }catch(err){$('cap-box').innerHTML='<p style="color:var(--sub)">Não foi possível abrir agora. Verifique a internet e tente de novo.</p>'}
+}
+
+
+/* rádio gospel 24h */
+{
+ const EST=[['Melodia FM','https://26573.live.streamtheworld.com/MELODIAFMAAC.aac'],['Adora+','https://stm2.sradios.com.br:7058/stream'],['Atos FM','https://s.bul.tec.br:8020/128'],['PorDeus FM','https://stream.zenolive.com/92ptm8uua2zuv.aac'],['Única Gospel','https://stream.zeno.fm/dw99giyhtnauv']];
+ const au=new Audio();au.preload='none';
+ let ix=0,quer=true;try{ix=+(localStorage.getItem('radio-est')||0);quer=localStorage.getItem('radio')!=='off'}catch(e){}
+ if(!EST[ix])ix=0;
+ $('r-est').innerHTML=EST.map(([n],i)=>`<option value="${i}">${n}</option>`).join('');$('r-est').value=ix;
+ const st=t=>$('r-st').textContent=t;
+ function tocar(){au.src=EST[ix][1];st('Conectando…');au.play().then(()=>{$('radio').classList.add('tocando');$('r-play').textContent='❚❚';st(EST[ix][0]+' • ao vivo')}).catch(()=>{st('Toque ▶ para ouvir')})}
+ function parar(){au.pause();au.removeAttribute('src');au.load();$('radio').classList.remove('tocando');$('r-play').textContent='▶';st('Pausada')}
+ let tent=0;au.addEventListener('playing',()=>tent=0);au.addEventListener('error',()=>{if(au.getAttribute('src')&&++tent<EST.length){st('Rádio fora do ar, trocando…');ix=(ix+1)%EST.length;$('r-est').value=ix;setTimeout(tocar,800)}});
+ $('r-play').onclick=e=>{e.stopPropagation();const on=$('radio').classList.contains('tocando');if(on){parar();quer=false}else{quer=true;tocar()}try{localStorage.setItem('radio',quer?'on':'off')}catch(err){}};
+ $('r-est').onchange=e=>{ix=+e.target.value;try{localStorage.setItem('radio-est',ix)}catch(err){}quer=true;tocar()};
+ $('r-est').onclick=e=>e.stopPropagation();
+ const primeiro=()=>{document.removeEventListener('click',primeiro,true);if(quer&&!$('radio').classList.contains('tocando'))tocar()};
+ document.addEventListener('click',primeiro,true);
+ if('mediaSession' in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:'Louvor 24 horas',artist:'Aplicativo PR André Rodrigues',artwork:[{src:'/app/icone-512.png',sizes:'512x512',type:'image/png'}]})}
+}
 
 /* esboços */
 const CATS=[...new Set(ESBOCOS.map(e=>e.cat))];
