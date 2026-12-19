@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aplicativo PR André Rodrigues</title>
+<link rel="manifest" href="/app/manifest.json">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<link rel="icon" href="/app/icone-192.png">
+<meta name="theme-color" content="#0b1630">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PR André">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<meta name="claude:search" content="Prévia de um aplicativo de celular de um ministério cristão, com livros para ler, galeria de fotos missionárias, vídeos, agenda, palavra diária, pedidos de oração e atendimento pastoral. Tela em azul-marinho e dourado com menu na parte de baixo, como um aplicativo de igreja.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--az:#0d2350;--az2:#163a7a;--ouro:#c9a24a;--ouro2:#e6c77a;--bg:light-dark(#f4f1ea,#0a1630);--card:light-dark(#ffffff,#122a55);--ink:light-dark(#18233a,#eef1f7);--sub:light-dark(#5a6377,#aeb8cc);--lin:light-dark(#e3ddd0,#21407a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#081428;color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="abertura" style="position:fixed;inset:0;z-index:99;background:#0b1630 url(img/abertura.jpg) center/cover no-repeat;transition:opacity .5s"></div>
+<script>setTimeout(()=>{const a=document.getElementById('abertura');if(a){a.style.opacity=0;setTimeout(()=>a.remove(),600)}},1400);if('serviceWorker' in navigator)navigator.serviceWorker.register('/app/sw.js').catch(()=>{});</script>
+
+<style>
+.cel{max-width:440px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+@media(min-width:600px){body{padding:24px 0}.cel{min-height:860px;border-radius:34px;overflow:hidden;box-shadow:0 30px 80px #0008;border:8px solid #000}}
+.tela{display:none}.tela.on{display:block;animation:ent .25s ease}
+@keyframes ent{from{opacity:0;transform:translateY(8px)}}
+.topo{background:var(--az);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.topo h2{font:700 19px Cinzel,serif;letter-spacing:.3px}
+.topo .vol{background:none;border:0;color:var(--ouro2);font-size:26px;width:44px;height:44px;margin-left:-10px}
+.sec{padding:18px}
+.tit{font:700 22px Cinzel,serif;color:var(--ink);margin:6px 0 12px}
+.card{background:var(--card);border-radius:16px;border:1px solid var(--lin);padding:16px}
+.amostra{font-size:12px;color:var(--sub);font-style:italic;margin:6px 0 0}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--ouro);color:#14203a;font-weight:700;text-decoration:none}
+.bt.cl{background:transparent;border:1.5px solid var(--ouro);color:var(--ink)}
+</style>
+<div class="cel">
+
+<!-- INÍCIO -->
+<style>
+.heroi{position:relative;background:var(--az);color:#fff;overflow:hidden}
+.heroi img{width:100%;display:block;aspect-ratio:1400/731;object-fit:cover}
+.heroi .faixa{padding:4px 18px 20px}
+.heroi .faixa p{margin:6px 0 0;color:#cfd7ea;font-size:14px}
+.pd{margin:-6px 18px 0;position:relative;background:linear-gradient(160deg,var(--az2),var(--az));color:#fff;border-radius:18px;padding:18px;border:1px solid #2c4f95}
+.pd small{color:var(--ouro2);font-weight:600;font-size:13px}
+.pd blockquote{margin:8px 0 6px;font:italic 19px/1.35 Lora,serif}
+.pd cite{font-style:normal;color:var(--ouro2);font-size:14px}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.atal{background:var(--card);border:1px solid var(--lin);border-radius:16px;padding:14px 6px;text-align:center;color:var(--ink);font-size:13px;font-weight:600;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.atal svg{width:30px;height:30px;stroke:var(--ouro);fill:none;stroke-width:1.7}
+.estante{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.estante button{flex:0 0 112px;scroll-snap-align:start;border:0;background:none;padding:0}
+.estante img{width:112px;aspect-ratio:282/426;object-fit:cover;border-radius:6px;box-shadow:0 6px 16px #0004;display:block}
+.cab{display:flex;justify-content:space-between;align-items:baseline}
+.cab button{background:none;border:0;color:var(--ouro);font-weight:700;font-size:14px}
+.tira{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.tira img{flex:0 0 78%;scroll-snap-align:start;border-radius:12px;aspect-ratio:4/3;object-fit:cover}
+</style>
+<section class="tela on" id="t-inicio">
+ <div class="heroi"><img src="img/capa.jpg" alt="PR André Rodrigues"><div class="faixa"><p>Bem-vindo ao aplicativo oficial do ministério</p></div></div>
+ <div class="pd">
+  <small id="pd-data">Palavra do dia</small>
+  <blockquote id="pd-ver"></blockquote>
+  <cite id="pd-ref"></cite>
+  <p class="amostra" style="color:#aeb8cc">Versículos de exemplo — os textos de cada dia serão do pastor.</p>
+ </div>
+ <div class="sec">
+  <div class="grade" id="atalhos"></div>
+ </div>
+ <div class="sec" style="padding-top:0">
+  <div class="cab"><h3 class="tit">Meus livros</h3><button data-ir="livros">Ver todos</button></div>
+  <div class="estante" id="estante"></div>
+ </div>
+ <div class="sec" style="padding-top:0">
+  <div class="cab"><h3 class="tit">Gideões e congressos</h3><button data-ir="galeria">Ver fotos</button></div>
+  <div class="tira" id="tira-home"></div>
+ </div>
+ <div class="sec" style="padding-top:0">
+  <div class="card" style="display:flex;gap:14px;align-items:center">
+   <img src="img/galeria/preg01.jpg" alt="" style="width:96px;height:96px;object-fit:cover;border-radius:12px;flex:none">
+   <div><b>Esboços de mensagens</b><p style="margin:4px 0 8px;font-size:14px;color:var(--sub)">Sermões e mensagens para casais, jovens, pastores, diáconos e evangelistas.</p><button class="bt" style="min-height:38px;font-size:14px" data-ir="esbocos">Abrir esboços</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- LIVROS -->
+<style>
+.livs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.livs button{border:0;background:none;padding:0;text-align:left;color:var(--ink)}
+.livs img{width:100%;aspect-ratio:282/426;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0003;display:block}
+.livs span{display:block;font-size:13px;font-weight:600;margin-top:8px;line-height:1.3}
+.aviso{background:var(--az);color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.aviso b{color:var(--ouro2)}
+</style>
+<section class="tela" id="t-livros">
+ <div class="topo"><h2>Livros</h2></div>
+ <div class="sec">
+  <div class="aviso">📖<span>Leia os livros do <b>PR André Rodrigues</b> aqui dentro do aplicativo.</span></div>
+  <div class="livs" id="livs"></div>
+ </div>
+</section>
+
+<!-- DETALHE DO LIVRO -->
+<style>
+.det{display:flex;gap:16px}
+.det img{width:130px;border-radius:8px;box-shadow:0 10px 24px #0004;align-self:flex-start}
+.det h3{font:700 20px/1.2 Cinzel,serif}
+.det p{font-size:14px;color:var(--sub);margin:8px 0 0}
+.desc{font:17px/1.65 Lora,serif;margin:18px 0}
+</style>
+<section class="tela" id="t-livro">
+ <div class="topo"><button class="vol" data-ir="livros" aria-label="Voltar">‹</button><h2>Livro</h2></div>
+ <div class="sec" id="livro-box"></div>
+</section>
+
+<!-- LEITOR -->
+<style>
+.leitor{background:light-dark(#fbf8f1,#0e1d3c);min-height:100vh}
+.capitulo{background:var(--az);color:#fff;border:2px solid var(--ouro);border-radius:6px;padding:18px;text-align:center;margin-bottom:20px}
+.capitulo i{color:var(--ouro2);font-family:Lora,serif}
+.capitulo h3{font:700 22px/1.2 Cinzel,serif;margin-top:6px}
+.texto p{font:19px/1.75 Lora,serif;margin:0 0 16px}
+.texto .vers{font-style:italic;text-align:center;color:var(--az2)}
+:root[data-theme=dark] .texto .vers{color:var(--ouro2)}
+.ctrl{display:flex;gap:8px;margin-left:auto}
+.ctrl button{background:#ffffff1a;border:0;color:#fff;border-radius:10px;width:44px;height:40px;font-weight:700}
+.fim{border-top:1px solid var(--lin);padding-top:16px;color:var(--sub);font-size:14px}
+</style>
+<section class="tela leitor" id="t-ler">
+ <div class="topo"><button class="vol" id="ler-voltar" aria-label="Voltar">‹</button><h2 id="ler-tit">Leitura</h2><div class="ctrl"><button id="am" aria-label="Diminuir letra">A-</button><button id="aM" aria-label="Aumentar letra">A+</button></div></div>
+ <div class="sec texto" id="ler-box"></div>
+</section>
+
+<!-- GALERIA -->
+<style>
+.abas{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.abas button{flex:none;border:1.5px solid var(--ouro);background:transparent;color:var(--ink);border-radius:30px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px}
+.abas button.on{background:var(--ouro);color:#14203a}
+.fotos{columns:2;column-gap:8px}
+.fotos button{border:0;padding:0;background:none;display:block;width:100%;margin-bottom:8px;break-inside:avoid}
+.fotos img{width:100%;border-radius:10px;display:block}
+.caixa{position:fixed;inset:0;background:#000e;z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column}
+.caixa.on{display:flex}
+.caixa img{max-width:100%;max-height:82vh}
+.caixa .nav{display:flex;gap:12px;margin-top:14px}
+.caixa .nav button{background:#ffffff22;color:#fff;border:0;border-radius:12px;min-width:56px;height:46px;font-size:20px}
+</style>
+<section class="tela" id="t-galeria">
+ <div class="topo"><h2>Galeria</h2></div>
+ <div class="sec">
+  <div class="abas" id="abas"></div>
+  <button class="bt" data-ir="videos" style="width:100%;margin:0 0 14px;justify-content:center;display:flex;align-items:center">▶ Galerias de vídeos</button>
+  <p id="gal-leg" style="margin:0 0 12px;color:var(--sub);font-size:14px"></p>
+  <div class="fotos" id="fotos"></div>
+  <button class="bt" id="gal-mais" style="width:100%;margin-top:14px;display:none;justify-content:center;align-items:center"></button>
+ </div>
+</section>
+
+<!-- VÍDEOS -->
+<style>
+.vid{margin-bottom:18px}
+.vparte{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--lin);border-radius:14px;padding:10px;margin-bottom:10px;color:var(--ink);text-decoration:none}
+.vparte img{width:96px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.vparte span{flex:1;display:flex;flex-direction:column}
+.vparte small{color:var(--sub);font-size:13px}
+.vparte i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--ouro);color:#14203a;display:grid;place-items:center;flex:none}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vgrid button{position:relative;border:0;padding:0;background:#0d1b38;border-radius:10px;overflow:hidden;aspect-ratio:3/4}
+.vgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.vgrid span{position:absolute;right:5px;bottom:5px;background:#000a;color:#fff;font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px}
+.vgrid b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#c9a24acc;color:#14203a;display:grid;place-items:center;font-size:13px}
+.vid video{width:100%;border-radius:14px;background:#000;display:block;aspect-ratio:16/9}
+.vid b{display:block;margin-top:8px}
+.vid span{font-size:14px;color:var(--sub)}
+.ytv{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--lin);border-radius:12px;padding:12px;margin-bottom:8px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;line-height:1.35}
+.ytv .play{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ouro);color:#14203a;display:grid;place-items:center;font-size:14px}
+</style>
+<section class="tela" id="t-videos">
+ <div class="topo"><button class="vol" data-ir="inicio" aria-label="Voltar">‹</button><h2>Vídeos</h2></div>
+ <div class="sec">
+  <h3 class="tit" style="margin:0 0 4px">Galerias de vídeos</h3>
+  <p style="font-size:14px;color:var(--sub);margin:0 0 12px">Os vídeos de pregação ficam separados dos outros vídeos.</p>
+  <div id="vpartes"></div>
+ </div>
+ <div class="sec" id="vids"></div>
+</section>
+
+<!-- AGENDA -->
+<section class="tela" id="t-agenda">
+ <div class="topo"><h2>Agenda</h2></div>
+ <div class="sec">
+  <div class="card" style="text-align:center;padding:28px 18px">
+   <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--ouro)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+   <h3 style="font:700 19px Cinzel,serif;margin:8px 0">Próximos cultos e eventos</h3>
+   <p style="color:var(--sub);font-size:15px;margin:0 0 16px">Aqui vão aparecer as datas das pregações, congressos, cultos e lives. O pastor envia as datas e elas entram no aplicativo.</p>
+   <a class="bt" target="_blank" rel="noopener" href="https://wa.me/5592982233333?text=Paz%20do%20Senhor%2C%20pastor!%20Gostaria%20de%20convid%C3%A1-lo%20para%20pregar.">Convidar o pastor para pregar</a>
+   <p style="font-size:13px;color:var(--sub);margin:10px 0 0">WhatsApp (92) 98223-3333</p>
+  </div>
+ </div>
+</section>
+
+<!-- ORAÇÃO e ATENDIMENTO -->
+<style>
+form label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+form input,form textarea,form select{width:100%;font:16px Montserrat,sans-serif;border:1.5px solid var(--lin);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+form textarea{min-height:120px;resize:vertical}
+.ok{display:none;margin-top:14px;background:var(--az);color:#fff;border-radius:12px;padding:14px;font-size:15px}
+.ok a{color:var(--ouro2);font-weight:700}
+</style>
+<section class="tela" id="t-oracao">
+ <div class="topo"><button class="vol" data-ir="inicio" aria-label="Voltar">‹</button><h2>Palavra de oração</h2></div>
+ <div class="sec">
+  <div class="card" style="margin-bottom:16px;background:linear-gradient(160deg,var(--az2),var(--az));color:#fff;border:0">
+   <b style="color:var(--ouro2);font-size:13px">Oração do dia</b>
+   <p style="font:italic 18px/1.5 Lora,serif;margin:8px 0 0">Senhor, eu entrego em Tuas mãos a minha casa, a minha família e o meu caminho. Guarda o meu coração e renova a minha fé hoje. Em nome de Jesus, amém.</p>
+   <p class="amostra" style="color:#aeb8cc">Oração de exemplo — o pastor vai gravar e escrever as orações.</p>
+  </div>
+  <h3 class="tit">Deixe seu pedido de oração</h3>
+  <form id="f-ora">
+   <label for="o-nome">Seu nome</label><input id="o-nome" required>
+   <label for="o-cid">Cidade</label><input id="o-cid">
+   <label for="o-ped">Pedido de oração</label><textarea id="o-ped" required></textarea>
+   <button class="bt" style="width:100%;margin-top:16px">Enviar pedido</button>
+  </form>
+  <div class="ok" id="ok-ora"></div>
+ </div>
+</section>
+
+<section class="tela" id="t-atend">
+ <div class="topo"><button class="vol" data-ir="inicio" aria-label="Voltar">‹</button><h2>Atendimento pastoral</h2></div>
+ <div class="sec">
+  <p style="margin:0 0 6px;color:var(--sub)">Fale direto com o PR André Rodrigues. Escolha o assunto e envie sua mensagem.</p>
+  <form id="f-at">
+   <label for="a-nome">Seu nome</label><input id="a-nome" required>
+   <label for="a-ass">Assunto</label>
+   <select id="a-ass"><option>Aconselhamento</option><option>Oração e visita</option><option>Família e casamento</option><option>Convite para pregação</option><option>Apoiar as missões</option></select>
+   <label for="a-msg">Mensagem</label><textarea id="a-msg" required></textarea>
+   <button class="bt" style="width:100%;margin-top:16px">Falar com o pastor</button>
+  </form>
+  <div class="ok" id="ok-at"></div>
+ </div>
+</section>
+
+<!-- BÍBLIA -->
+<style>
+.test{font:700 15px Montserrat,sans-serif;color:var(--ouro);margin:18px 0 8px}
+.livb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.livb button,.caps button{background:var(--card);border:1px solid var(--lin);border-radius:12px;min-height:46px;color:var(--ink);font-weight:600;font-size:14px;text-align:left;padding:0 12px}
+.caps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.caps button{text-align:center;padding:0}
+.busca{width:100%;font:16px Montserrat,sans-serif;border:1.5px solid var(--lin);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+.vers p{font:19px/1.7 Lora,serif;margin:0 0 10px}
+.vers sup{color:var(--ouro);font:700 12px Montserrat,sans-serif;margin-right:4px}
+</style>
+<section class="tela" id="t-biblia">
+ <div class="topo"><h2>Bíblia Sagrada</h2></div>
+ <div class="sec">
+  <input class="busca" id="b-busca" placeholder="Procurar livro da Bíblia" aria-label="Procurar livro da Bíblia">
+  <div id="b-lista"></div>
+ </div>
+</section>
+<section class="tela" id="t-caps">
+ <div class="topo"><button class="vol" data-ir="biblia" aria-label="Voltar">‹</button><h2 id="c-tit">Capítulos</h2></div>
+ <div class="sec"><div class="caps" id="c-lista"></div></div>
+</section>
+<section class="tela leitor" id="t-cap">
+ <div class="topo"><button class="vol" id="cap-voltar" aria-label="Voltar">‹</button><h2 id="cap-tit">Capítulo</h2></div>
+ <div class="sec vers" id="cap-box"></div>
+</section>
+
+<!-- ESBOÇOS -->
+<style>
+.cats{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.cats button{flex:none;border:1.5px solid var(--ouro);background:transparent;color:var(--ink);border-radius:30px;padding:0 16px;min-height:40px;font-weight:600;font-size:14px}
+.cats button.on{background:var(--ouro);color:#14203a}
+.esb{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--lin);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--ink)}
+.esb b{font:700 17px/1.25 Cinzel,serif;display:block}
+.esb span{font-size:13px;color:var(--ouro);font-weight:600}
+.est h3{font:700 23px/1.2 Cinzel,serif;margin-bottom:6px}
+.est .ref{color:var(--ouro);font-weight:700;margin:0 0 16px}
+.est h4{font:700 15px Montserrat,sans-serif;color:var(--ouro);margin:18px 0 6px}
+.est p{font:17px/1.65 Lora,serif;margin:0 0 10px}
+.ponto{border-left:3px solid var(--ouro);padding-left:12px;margin:12px 0}
+.ponto b{font-family:Montserrat,sans-serif}
+</style>
+<section class="tela" id="t-esbocos">
+ <div class="topo"><button class="vol" data-ir="inicio" aria-label="Voltar">‹</button><h2>Esboços de mensagens</h2></div>
+ <div class="sec">
+  <div class="cats" id="cats"></div>
+  <div id="esb-lista"></div>
+ </div>
+</section>
+<section class="tela" id="t-esboco">
+ <div class="topo"><button class="vol" data-ir="esbocos" aria-label="Voltar">‹</button><h2>Esboço</h2></div>
+ <div class="sec est" id="esb-box"></div>
+</section>
+
+<!-- SOBRE -->
+<style>
+.perfil{text-align:center;background:var(--az);color:#fff;padding:24px 18px 28px}
+.perfil img{width:132px;height:132px;border-radius:50%;object-fit:cover;border:3px solid var(--ouro)}
+.perfil h3{font:700 22px Cinzel,serif;margin-top:12px}
+.bio p{font:16.5px/1.7 Lora,serif;margin:0 0 14px}
+.cont a,.cont div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--lin);text-decoration:none;font-size:15px}
+.cont b{color:var(--ouro);min-width:84px;font-size:13px}
+</style>
+<section class="tela" id="t-sobre">
+ <div class="topo"><button class="vol" data-ir="mais" aria-label="Voltar">‹</button><h2>Sobre o autor</h2></div>
+ <div class="perfil"><img src="img/perfil.jpg" alt="PR André Rodrigues"><h3>PR André Rodrigues</h3><p style="margin:4px 0 0;color:#cfd7ea">Pregador e conferencista internacional</p></div>
+ <div class="sec bio">
+  <p>Pregador e conferencista internacional, Pastor André Rodrigues é reconhecido por sua dedicação ao ministério cristão, à pregação do Evangelho e ao trabalho missionário. Atua em congressos, conferências, encontros ministeriais e eventos cristãos no Brasil e em outras nações.</p>
+  <p>É membro da Igreja Assembleia de Deus, vinculado à Convenção Estadual das Assembleias de Deus no Amazonas (CEADTAM) e filiado à Convenção Geral das Assembleias de Deus no Brasil (CGADB).</p>
+  <p>É presidente do CIMEM — União de Ministros, Evangelistas e Missionários, organização interdenominacional dedicada à união, ao fortalecimento e à cooperação entre ministros, evangelistas e missionários.</p>
+  <p>Também exerce a função de Pastor Fundador do Aviva Manaus, promovendo congressos, eventos e ações de mobilização cristã. Desenvolve ainda trabalhos de capelania e assistência no âmbito penitenciário.</p>
+  <p>Seu ministério é marcado pelo compromisso com a missão de anunciar Cristo Jesus, alcançar vidas, fortalecer famílias e levar uma mensagem de fé, esperança e transformação às diferentes gerações.</p>
+  <p>Por meio de sua trajetória ministerial e de suas experiências de vida, dedica-se também à produção de livros que transmitem ensinamentos bíblicos, testemunhos e reflexões para edificação espiritual dos leitores.</p>
+  <div class="cont">
+   <a href="https://wa.me/5592982233333" target="_blank" rel="noopener"><b>WhatsApp</b>(92) 98223-3333</a>
+   <div><b>Telefone</b>(92) 98150-0000</div>
+   <div><b>E-mail</b>andre0709x@gmail.com</div>
+   <a href="https://instagram.com/prandrerodrigueam" target="_blank" rel="noopener"><b>Instagram</b>@prandrerodrigueam</a>
+   <a href="https://www.prandrerodrigues.com.br" target="_blank" rel="noopener"><b>Site</b>www.prandrerodrigues.com.br</a>
+  </div>
+  <p style="font-size:14px;color:var(--sub);margin-top:16px">Convites para pregações, congressos, conferências e encontros ministeriais podem ser realizados por meio dos contatos acima.</p>
+ </div>
+</section>
+
+<!-- MAIS -->
+<style>
+.lista button{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--lin);border-radius:14px;padding:14px;margin-bottom:10px;color:var(--ink);font-weight:600;text-align:left;min-height:60px}
+.lista svg{width:26px;height:26px;stroke:var(--ouro);fill:none;stroke-width:1.7;flex:none}
+.lista button::after{content:"›";margin-left:auto;color:var(--sub);font-size:22px}
+</style>
+<section class="tela" id="t-mais">
+ <div class="topo"><h2>Mais</h2></div>
+ <div class="sec lista" id="lista-mais"></div>
+</section>
+
+<!-- MENU DE BAIXO -->
+<style>
+.menu{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:var(--az);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;border-top:1px solid #2c4f95}
+@media(min-width:600px){.menu{position:absolute;max-width:none}}
+.menu button{background:none;border:0;color:#9fb0d4;font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;justify-content:center}
+.menu svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+.menu button.on{color:var(--ouro2)}
+</style>
+<nav class="menu" id="menu"></nav>
+</div>
+
+<div class="caixa" id="caixa" role="dialog" aria-label="Foto ampliada"><img id="cx-img" alt=""><div class="nav"><button id="cx-a" aria-label="Anterior">‹</button><button id="cx-f" aria-label="Fechar">✕</button><button id="cx-p" aria-label="Próxima">›</button></div></div>
+
+<script src="dados.js"></script>
+<script src="todas.js"></script>
+<script src="esbocos.js"></script>
+<script src="yt.js"></script>
+<script>
+{
+const I={
+ inicio:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ livros:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/><path d="M8 7h7"/>',
+ galeria:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/>',
+ agenda:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ biblia:'<path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M9 7h6M9 11h6"/>',
+ esbocos:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/>',
+ mais:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+ oracao:'<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+ atend:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+ missoes:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ videos:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+ sobre:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+ palavra:'<path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1z"/><path d="M12 6v14"/>'
+};
+const ico=k=>`<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const abas=[['inicio','Início'],['biblia','Bíblia'],['livros','Livros'],['galeria','Galeria'],['mais','Mais']];
+$('menu').innerHTML=abas.map(([k,n])=>`<button data-ir="${k}" data-tab="${k}">${ico(k)}${n}</button>`).join('');
+
+const atal=[['biblia','Bíblia','biblia'],['esbocos','Esboços','esbocos'],['livros','Livros','livros'],['videos','Vídeos','videos'],['oracao','Palavra de oração','oracao'],['atend','Atendimento pastoral','atend']];
+$('atalhos').innerHTML=atal.map(([i,n,t])=>`<button class="atal" data-ir="${t}">${ico(i)}${n}</button>`).join('');
+const mais=[['esbocos','Esboços de mensagens','esbocos'],['videos','Vídeos','videos'],['agenda','Agenda','agenda'],['oracao','Palavra de oração','oracao'],['atend','Atendimento pastoral','atend'],['sobre','Sobre o autor','sobre']];
+$('lista-mais').innerHTML=mais.map(([i,n,t])=>`<button data-ir="${t}">${ico(i)}${n}</button>`).join('');
+
+const cap=n=>`img/livros/${n}.jpg`;
+$('estante').innerHTML=LIVROS.map(b=>`<button data-livro="${b.n}" aria-label="${esc(b.title)}"><img src="${cap(b.n)}" alt="" loading="lazy"></button>`).join('');
+$('livs').innerHTML=LIVROS.map(b=>`<button data-livro="${b.n}"><img src="${cap(b.n)}" alt="" loading="lazy"><span>${esc(b.title)}</span></button>`).join('');
+
+/* palavra do dia (exemplos) */
+const PD=[['Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.','João 3:16'],['O Senhor é o meu pastor; nada me faltará.','Salmo 23:1'],['Tudo posso naquele que me fortalece.','Filipenses 4:13'],['Lança o teu cuidado sobre o Senhor, e ele te susterá.','Salmo 55:22'],['Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.','Mateus 11:28'],['Buscai primeiro o reino de Deus, e a sua justiça, e todas estas coisas vos serão acrescentadas.','Mateus 6:33'],['Clama a mim, e responder-te-ei.','Jeremias 33:3']];
+const hoje=new Date();const p=PD[hoje.getDate()%PD.length];
+$('pd-ver').textContent='“'+p[0]+'”';$('pd-ref').textContent=p[1];
+$('pd-data').textContent='Palavra do dia • '+hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+
+/* navegação */
+let atual='inicio',livroAtual=null;
+function ir(t){
+ document.querySelectorAll('.tela').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));
+ const tab=['livro','ler'].includes(t)?'livros':['caps','cap'].includes(t)?'biblia':['oracao','atend','videos','sobre','esbocos','esboco','agenda'].includes(t)?'mais':t;
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ atual=t;scrollTo(0,0);
+}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-ir]');if(r){e.preventDefault();ir(r.dataset.ir);return}
+ const l=e.target.closest('[data-livro]');if(l){abrirLivro(l.dataset.livro);return}
+ const f=e.target.closest('[data-foto]');if(f){abrirFoto(+f.dataset.foto);return}
+ const a=e.target.closest('[data-aba]');if(a){mostraGal(a.dataset.aba)}
+});
+
+function abrirLivro(n){
+ const b=LIVROS.find(x=>x.n===n);livroAtual=b;
+ $('livro-box').innerHTML=`<div class="det"><img src="${cap(n)}" alt=""><div><h3>${esc(b.title)}</h3><p>${esc(b.sub)}</p><p style="color:var(--ouro);font-weight:600">PR André Rodrigues</p></div></div>
+ ${b.desc?`<p class="desc">${esc(b.desc)}</p>`:'<p class="desc" style="color:var(--sub)">Descrição em preparação.</p>'}
+ <button class="bt" style="width:100%" id="bt-ler">📖 Ler no aplicativo</button>
+ <p style="font-size:13px;color:var(--sub);margin-top:10px;text-align:center">Leitura somente dentro do aplicativo.</p>`;
+ $('bt-ler').onclick=()=>abrirLeitor(b);
+ ir('livro');
+}
+function abrirLeitor(b){
+ $('ler-tit').textContent=b.title.length>18?b.title.slice(0,18)+'…':b.title;
+ if(b.n==='01'){
+  const [c,t,,v,r,...resto]=CAP1;
+  $('ler-box').innerHTML=`<div class="capitulo"><i>${esc(c)}</i><h3>${esc(t)}</h3></div><p class="vers">${esc(v)}<br><small>${esc(r)}</small></p>`+resto.filter(x=>!/^─/.test(x)).map(x=>`<p>${esc(x)}</p>`).join('')+`<p class="fim">Fim do Capítulo 1 — os demais capítulos entram na versão final do aplicativo.</p>`;
+ }else{
+  $('ler-box').innerHTML=`<div class="capitulo"><i>Prévia</i><h3>${esc(b.title)}</h3></div><p>Nesta primeira prévia, a leitura completa está liberada no livro “${esc(LIVROS[0].title)}”. Na versão final, todos os livros poderão ser lidos aqui, capítulo por capítulo, sem opção de baixar.</p>`;
+ }
+ ir('ler');
+}
+$('ler-voltar').onclick=()=>ir('livro');
+let tam=19;const aplic=()=>document.querySelectorAll('.texto p').forEach(p=>p.style.fontSize=tam+'px');
+$('aM').onclick=()=>{tam=Math.min(28,tam+2);aplic()};$('am').onclick=()=>{tam=Math.max(15,tam-2);aplic()};
+
+/* galeria */
+const NOMES={pregando:'Pregando',cartazes:'Cartazes',outras:'Amigos e outras fotos'};
+for(const k in NOMES)GALERIA[k]=FOTOCATS[k].map(([w,h])=>({w,h,f:''}));
+const LEG={pregando:`${FOTOCATS.pregando.length} fotos do PR André Rodrigues pregando e ministrando.`,cartazes:`${FOTOCATS.cartazes.length} cartazes de cultos, congressos e agendas.`,outras:`${FOTOCATS.outras.length} fotos com amigos, pastores, viagens e momentos do ministério.`};
+$('abas').innerHTML=Object.keys(NOMES).map(k=>`<button data-aba="${k}">${NOMES[k]}</button>`).join('');
+let galAtual=[],galK='',fi=0,galMost=0;
+function mostraGal(k){
+ galK=k;galAtual=GALERIA[k];
+ document.querySelectorAll('[data-aba]').forEach(b=>b.classList.toggle('on',b.dataset.aba===k));
+ $('gal-leg').textContent=LEG[k];
+ galMost=0;$('fotos').innerHTML='';maisFotos();
+}
+const pacotes={};
+async function pacote(k,i){
+ const id=k+String(i).padStart(2,'0');
+ if(!pacotes[id]){try{const r=await fetch(`fotos/${id}.json`);pacotes[id]=await r.json()}catch(e){pacotes[id]=[]}}
+ return pacotes[id];
+}
+async function maisFotos(){
+ const k=galK,i=Math.floor(galMost/TODAS_N),a=await pacote(k,i);
+ if(k!==galK)return;
+ a.forEach((b,j)=>{const it=GALERIA[k][i*TODAS_N+j];if(it)it.f='data:image/jpeg;base64,'+b});
+ const fim=Math.min(galMost+TODAS_N,galAtual.length);
+ $('fotos').insertAdjacentHTML('beforeend',galAtual.slice(galMost,fim).map((g,j)=>`<button data-foto="${galMost+j}"><img src="${g.f}" alt="" loading="lazy" width="${g.w}" height="${g.h}" style="height:auto"></button>`).join(''));
+ galMost=fim;
+ $('gal-mais').style.display=galMost<galAtual.length?'flex':'none';
+ $('gal-mais').textContent=`Ver mais fotos (${galAtual.length-galMost})`;
+}
+$('gal-mais').onclick=maisFotos;
+mostraGal('pregando');
+const cx=$('caixa');
+function abrirFoto(i){fi=i;$('cx-img').src=galAtual[i].f;cx.classList.add('on')}
+$('cx-f').onclick=()=>cx.classList.remove('on');
+$('cx-p').onclick=()=>abrirFoto((fi+1)%galAtual.length);
+$('cx-a').onclick=()=>abrirFoto((fi-1+galAtual.length)%galAtual.length);
+addEventListener('keydown',e=>{if(!cx.classList.contains('on'))return;if(e.key==='Escape')cx.classList.remove('on');if(e.key==='ArrowRight')$('cx-p').click();if(e.key==='ArrowLeft')$('cx-a').click()});
+
+/* fotos na tela inicial */
+$('tira-home').innerHTML=GALERIA.cong.slice(0,8).map(g=>`<img src="${g.f}" alt="" loading="lazy">`).join('');
+
+/* galerias de vídeos */
+$('vpartes').innerHTML=[['videos/pregando1/','Vídeos pregando — Parte 1','120 vídeos',1],['videos/pregando2/','Vídeos pregando — Parte 2','70 vídeos',2],['videos/outros/','Outros vídeos','179 vídeos com amigos, viagens e eventos',3]].map(([u,t,s,k])=>`<a class="vparte" href="${u}" ><img src="img/videos/parte${k}.jpg" alt=""><span><b>${t}</b><small>${s}</small></span><i>▶</i></a>`).join('');
+
+/* vídeos */
+const VIDS=[['videos/promessa.mp4','img/videos/promessa.jpg','A Promessa Ainda Está de Pé','Mensagem — PR André Rodrigues'],['https://www.youtube.com/watch?v=__3wvNyf8AM','img/videos/revestidos.jpg','Revestidos para a Batalha','Toque para assistir no YouTube'],['videos/documentario.mp4','img/galeria/praca10.jpg','Documentário Instituto Missão Resgate','Quando a fé se transforma em atitude — Manaus (AM)']];
+$('vids').innerHTML=VIDS.map(([v,p,t,s])=>`<div class="vid">${v.startsWith('http')?`<a href="${v}" target="_blank" rel="noopener"><img src="${p}" alt="" style="width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover;display:block"></a>`:v?`<video controls preload="none" playsinline poster="${p}" src="${v}"></video>`:`<img src="${p}" alt="" style="width:100%;border-radius:14px;aspect-ratio:16/9;object-fit:cover;display:block">`}<b>${t}</b><span>${s}</span></div>`).join('')+`<h3 class="tit" style="margin:22px 0 4px">Todos os vídeos do canal</h3><p style="font-size:14px;color:var(--sub);margin:0 0 12px">Canal PR André Rodrigues no YouTube · ${YT.length} vídeos</p>`+YT.map(([id,t])=>`<a class="ytv" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><span class="play">▶</span><span>${esc(t)}</span></a>`).join('')+'<a class="bt" style="display:flex;justify-content:center;align-items:center;margin-top:14px;text-decoration:none" href="https://www.youtube.com/@andresilva1913?sub_confirmation=1" target="_blank" rel="noopener">Inscrever-se no canal</a><p class="amostra">Na prévia, os vídeos do canal abrem no YouTube. No aplicativo de verdade, tocam aqui dentro, com as capas.</p>';
+
+/* Bíblia */
+const BIB=[['Gênesis',50],['Êxodo',40],['Levítico',27],['Números',36],['Deuteronômio',34],['Josué',24],['Juízes',21],['Rute',4],['1 Samuel',31],['2 Samuel',24],['1 Reis',22],['2 Reis',25],['1 Crônicas',29],['2 Crônicas',36],['Esdras',10],['Neemias',13],['Ester',10],['Jó',42],['Salmos',150],['Provérbios',31],['Eclesiastes',12],['Cânticos',8],['Isaías',66],['Jeremias',52],['Lamentações',5],['Ezequiel',48],['Daniel',12],['Oseias',14],['Joel',3],['Amós',9],['Obadias',1],['Jonas',4],['Miqueias',7],['Naum',3],['Habacuque',3],['Sofonias',3],['Ageu',2],['Zacarias',14],['Malaquias',4],['Mateus',28],['Marcos',16],['Lucas',24],['João',21],['Atos',28],['Romanos',16],['1 Coríntios',16],['2 Coríntios',13],['Gálatas',6],['Efésios',6],['Filipenses',4],['Colossenses',4],['1 Tessalonicenses',5],['2 Tessalonicenses',3],['1 Timóteo',6],['2 Timóteo',4],['Tito',3],['Filemom',1],['Hebreus',13],['Tiago',5],['1 Pedro',5],['2 Pedro',3],['1 João',5],['2 João',1],['3 João',1],['Judas',1],['Apocalipse',22]];
+const AMOSTRA={'Salmos 23':['O Senhor é o meu pastor; nada me faltará.','Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas.','Refrigera a minha alma; guia-me pelas veredas da justiça, por amor do seu nome.','Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.','Preparas uma mesa perante mim na presença dos meus inimigos, unges a minha cabeça com óleo, o meu cálice transborda.','Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e habitarei na casa do Senhor por longos dias.']};
+function listaBib(q=''){
+ const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const f=BIB.map((b,i)=>[b,i]).filter(([b])=>n(b[0]).includes(n(q)));
+ const bloco=(nome,arr)=>arr.length?`<div class="test">${nome}</div><div class="livb">${arr.map(([b,i])=>`<button data-bib="${i}">${b[0]}</button>`).join('')}</div>`:'';
+ $('b-lista').innerHTML=bloco('Antigo Testamento',f.filter(([,i])=>i<39))+bloco('Novo Testamento',f.filter(([,i])=>i>=39));
+}
+listaBib();$('b-busca').addEventListener('input',e=>listaBib(e.target.value));
+let bAtual=null;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-bib]');if(b){bAtual=BIB[+b.dataset.bib];$('c-tit').textContent=bAtual[0];$('c-lista').innerHTML=Array.from({length:bAtual[1]},(_,i)=>`<button data-cap="${i+1}">${i+1}</button>`).join('');ir('caps');return}
+ const c=e.target.closest('[data-cap]');if(c){const k=bAtual[0]+' '+c.dataset.cap;$('cap-tit').textContent=k;const v=AMOSTRA[k];
+  $('cap-box').innerHTML=v?v.map((t,i)=>`<p><sup>${i+1}</sup>${t}</p>`).join('')+'<p class="amostra">Almeida Revista e Corrigida.</p>':'<p style="color:var(--sub)">Nesta prévia, abra <b>Salmos 23</b> para ver como fica a leitura. Na versão final, a Bíblia inteira estará aqui, gratuita, para todos lerem.</p>';ir('cap');return}
+ const s=e.target.closest('[data-esb]');if(s){abrirEsb(+s.dataset.esb);return}
+ const k=e.target.closest('[data-cat]');if(k){mostraCat(k.dataset.cat)}
+});
+$('cap-voltar').onclick=()=>ir('caps');
+
+/* esboços */
+const CATS=[...new Set(ESBOCOS.map(e=>e.cat))];
+$('cats').innerHTML=CATS.map(c=>`<button data-cat="${c}">${c}</button>`).join('');
+function mostraCat(c){
+ document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('on',b.dataset.cat===c));
+ $('esb-lista').innerHTML=ESBOCOS.map((e,i)=>[e,i]).filter(([e])=>e.cat===c).map(([e,i])=>`<button class="esb" data-esb="${i}"><span>${esc(e.base)}</span><b>${esc(e.t)}</b></button>`).join('');
+}
+mostraCat(CATS[0]);
+function abrirEsb(i){
+ const e=ESBOCOS[i];
+ $('esb-box').innerHTML=`<h3>${esc(e.t)}</h3><p class="ref">Texto base: ${esc(e.base)}</p><h4>Introdução</h4><p>${esc(e.intro)}</p><h4>Desenvolvimento</h4>${e.pontos.map((p,n)=>`<div class="ponto"><b>${n+1}. ${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join('')}<h4>Aplicação</h4><p>${esc(e.apl)}</p><h4>Conclusão</h4><p>${esc(e.concl)}</p><p class="amostra">Esboço — PR André Rodrigues</p>`;
+ ir('esboco');
+}
+
+/* formulários: abrem o WhatsApp do pastor */
+function wa(texto,okId){
+ const url='https://wa.me/5592982233333?text='+encodeURIComponent(texto);
+ const ok=$(okId);ok.style.display='block';
+ ok.innerHTML='Sua mensagem está pronta. <a href="'+url+'" target="_blank" rel="noopener">Toque aqui para enviar pelo WhatsApp</a>.';
+}
+$('f-ora').addEventListener('submit',e=>{e.preventDefault();wa(`Pedido de oração\nNome: ${$('o-nome').value}\nCidade: ${$('o-cid').value}\nPedido: ${$('o-ped').value}`,'ok-ora');e.target.reset()});
+$('f-at').addEventListener('submit',e=>{e.preventDefault();wa(`Atendimento pastoral — ${$('a-ass').value}\nNome: ${$('a-nome').value}\nMensagem: ${$('a-msg').value}`,'ok-at');e.target.reset()});
+
+ir('inicio');
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
